@@ -1,0 +1,79 @@
+/* Large text, same grey style: read at a glance from a laptop on a lectern. */
+.notes {
+  min-height: 100vh;
+  padding: 48px 64px;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+.notes__top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 20px;
+  font-size: var(--fs-caption);
+}
+.notes__timer {
+  font-size: 48px;
+  font-weight: 500;
+}
+.notes__target {
+  font-size: 24px;
+}
+.notes__question {
+  margin: 0;
+  font-size: 34px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+.notes__lines {
+  margin: 0;
+  padding-left: 1.4em;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  flex: 1;
+}
+.notes__line {
+  font-size: 30px;
+  line-height: 1.3;
+  color: var(--text-2);
+  padding-left: 12px;
+  border-left: 4px solid transparent;
+}
+.notes__line--now {
+  color: var(--text);
+  font-weight: 500;
+  border-left-color: var(--text);
+}
+.notes__bottom {
+  border-top: 1px solid var(--line);
+  padding-top: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 32px;
+}
+.notes__next {
+  margin: 0;
+  font-size: var(--fs-caption);
+}
+.notes__actions {
+  display: flex;
+  gap: 16px;
+  flex-shrink: 0;
+}
+.notes__qa {
+  margin-bottom: 28px;
+}
+.notes__q {
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+.notes .deeper {
+  width: min(760px, 60vw);
+}
+.notes .deeper p {
+  font-size: 22px;
+}

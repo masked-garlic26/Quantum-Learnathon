@@ -1,0 +1,162 @@
+.s2 {
+  position: absolute;
+  inset: 0;
+}
+.s2__wire {
+  position: absolute;
+  border-top: 1px solid var(--text-2);
+}
+
+/* You: a plain phone at the left end of the line. */
+.s2__you {
+  position: absolute;
+  width: 36px;
+  height: 60px;
+  margin: -30px 0 0 -18px;
+  z-index: 2;
+}
+.s2__phone {
+  display: block;
+  width: 36px;
+  height: 60px;
+}
+.s2__phone rect {
+  fill: var(--text);
+}
+.s2__phone .s2__screen {
+  fill: var(--raised);
+}
+.s2__you-label {
+  position: absolute;
+  left: 50%;
+  top: calc(100% + 8px);
+  transform: translateX(-50%);
+  color: var(--text-2);
+  white-space: nowrap;
+}
+
+/* The copy that splits off at the clamp and slides down the branch. */
+.s2__ghost {
+  position: absolute;
+  width: 46px;
+  height: 60px;
+  margin: -30px 0 0 -23px;
+  background: var(--raised);
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  visibility: hidden;
+  z-index: 25;
+}
+/* One copy, opened: placed and scaled by the scene (left, top, scale). */
+.s2__mini {
+  position: absolute;
+  width: 300px;
+  height: 400px;
+  margin: -200px 0 0 -150px;
+  transform-origin: center;
+  visibility: hidden;
+  z-index: 25;
+}
+
+/* ---------- the timeline ---------- */
+.s2 .fader__handle {
+  z-index: 3; /* above the haze */
+}
+.s2__time {
+  position: absolute;
+  margin-top: -28px;
+}
+.s2__time-label {
+  position: absolute;
+  right: calc(100% + 16px);
+  top: 28px;
+  transform: translateY(-50%);
+  color: var(--text-2);
+  white-space: nowrap;
+}
+.s2__ends {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 8px;
+  font-size: var(--fs-caption);
+  color: var(--text-2);
+}
+/* The far end: the line fades out into a soft, grainy haze, with a quiet "?" where the quantum computer might arrive. */
+.s2__fade {
+  position: absolute;
+  top: 25px;
+  right: -2px;
+  height: 6px;
+  pointer-events: none;
+  z-index: 2;
+  background: linear-gradient(to right, rgba(217, 216, 212, 0), var(--bg) 70%);
+}
+.s2__haze {
+  position: absolute;
+  top: 2px;
+  right: -24px;
+  height: 52px;
+  pointer-events: none;
+  z-index: 2;
+}
+.s2__haze::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: var(--grain-url);
+  background-repeat: repeat;
+  opacity: 0.55;
+  /* a soft cloud, thickest towards the far end */
+  -webkit-mask-image: radial-gradient(ellipse 62% 46% at 62% 50%, #000 20%, transparent 100%);
+  mask-image: radial-gradient(ellipse 62% 46% at 62% 50%, #000 20%, transparent 100%);
+}
+.s2__q {
+  position: absolute;
+  left: 78%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  font-size: var(--fs-caption);
+  color: var(--text-2);
+}
+/* Small, directly under the haze, below the handle's reach at every position. */
+.s2__unknown {
+  position: absolute;
+  top: calc(56px + 8px + 1.35 * var(--fs-caption));
+  transform: translateX(-50%);
+  white-space: nowrap;
+  color: var(--text-2);
+}
+.s2__sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+/* ---------- V9 3.6: the diorama, under the question ---------- */
+.s2__diorama {
+  position: absolute;
+  margin: 0;
+  /* the view starts 33.333vw in and one margin down (layout.ts): this puts it in the question's column */
+  left: calc(var(--margin) - 33.333vw);
+  top: calc(57vh - var(--margin));
+  width: 26.5vw;
+  max-width: 520px;
+  height: min(calc(26.5vw * 0.6), 312px, calc(100vh - 485px));
+  transform: translateY(-50%);
+  pointer-events: none;
+  animation: caption-in var(--t-mid) var(--ease) both;
+}
+.s2__diorama-canvas,
+.s2__diorama canvas,
+.s2__diorama-flat {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+}
+@media (max-height: 620px) {
+  .s2__diorama {
+    display: none;
+  }
+}

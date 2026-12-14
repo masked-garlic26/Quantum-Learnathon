@@ -1,0 +1,114 @@
+.s6 {
+  position: absolute;
+  inset: 0;
+}
+.s6--still *,
+.s6--still *::after {
+  transition: none !important;
+  animation: none !important;
+}
+.s6 > * {
+  transition: opacity 0.9s var(--ease);
+}
+/* Everything stops and fades to nothing. */
+.s6--gone > * {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* One hairline down the middle. */
+.s6__split {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  border-left: 1px solid var(--line);
+}
+.s6__name {
+  position: absolute;
+  margin: 0;
+  transform: translateX(-50%);
+  font-size: var(--fs-caption);
+  font-weight: 600;
+}
+
+.s6__lattice {
+  position: absolute;
+  transform: translate(-50%, -50%) scale(0.55);
+}
+/* The lock holds: a sage edge, the safe colour, only now. */
+.s6__lattice::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 6px;
+  background: var(--safe);
+  transform: scaleY(0);
+  transform-origin: top;
+  transition: transform 0.7s var(--ease);
+}
+.s6__lattice--held::after {
+  transform: scaleY(1);
+}
+
+/* The charts: same transform, same 256 positions, same scale (0 to 50%). */
+.s6__chart {
+  position: absolute;
+  transform: translateX(-50%);
+  border-bottom: 1px solid var(--text-2);
+}
+.s6__axis {
+  position: absolute;
+  top: -4px;
+  left: 0;
+  transform: translateY(-100%);
+  color: var(--text-2);
+  font-size: var(--fs-small);
+}
+.s6__bar {
+  position: absolute;
+  bottom: 0;
+  width: max(2px, 0.39%);
+  background: var(--text-2);
+  transform-origin: bottom;
+  animation: s6-rise 0.8s var(--ease) both;
+}
+.s6__bar--spike {
+  width: 10px;
+  margin-left: -4px;
+  background: var(--text);
+}
+@keyframes s6-rise {
+  from {
+    transform: scaleY(0);
+  }
+}
+.s6__peak {
+  position: absolute;
+  right: 0;
+  bottom: -8px;
+  transform: translateY(100%);
+  font-size: var(--fs-small);
+  color: var(--text-2);
+  animation: caption-in var(--t-mid) var(--ease) 0.6s both;
+}
+
+.s6__button {
+  position: absolute;
+  transform: translate(-50%, -50%);
+}
+.s6__sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+
+/* Reduced motion: the bars fade in instead of rising. */
+@media (prefers-reduced-motion: reduce) {
+  .s6__bar {
+    animation: caption-in 0.2s var(--ease) both;
+  }
+}

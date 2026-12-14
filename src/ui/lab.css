@@ -1,0 +1,101 @@
+/* Only for the /lab test page. */
+.lab {
+  padding: var(--margin);
+}
+.lab__section {
+  padding: 64px 0;
+  border-bottom: 1px solid var(--line);
+}
+.lab__section:first-child {
+  padding-top: 0;
+}
+.lab__h {
+  font-size: var(--fs-small);
+  font-weight: 500;
+  color: var(--text-2);
+  margin: 0 0 32px;
+}
+.lab__note {
+  margin-top: 24px;
+}
+.lab__gap {
+  margin-top: 24px;
+}
+.lab__row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 32px;
+  align-items: center;
+  margin-bottom: 24px;
+}
+.lab__swatches {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 24px;
+  margin-bottom: 40px;
+}
+.lab__chip {
+  height: 96px;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  margin-bottom: 12px;
+}
+.lab__states {
+  gap: 48px;
+}
+.lab__panel {
+  background: var(--panel);
+  padding: 24px 32px;
+  border-radius: 2px;
+  gap: 48px;
+}
+.lab__grain {
+  gap: 48px;
+  align-items: stretch;
+}
+.lab__sheet {
+  position: relative;
+  width: 300px;
+  height: 400px;
+  padding: 32px;
+  background-color: var(--raised);
+  border-radius: 3px;
+  box-shadow: 0 2px 6px rgba(43, 43, 42, 0.18);
+}
+.lab__sheet--team {
+  background-color: var(--raised);
+  box-shadow: none;
+  border: 1px solid var(--line);
+}
+.lab__sheet-title {
+  font-size: var(--fs-caption);
+  font-weight: 500;
+  margin-bottom: 8px;
+}
+.lab__fader {
+  max-width: 900px;
+  margin-bottom: 24px;
+}
+.lab__cast {
+  gap: 40px;
+  align-items: flex-start;
+}
+.lab__cast--figures {
+  gap: 120px;
+  align-items: flex-end;
+  padding: 48px 0;
+}
+.lab__figure {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+}
+.lab__stage {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  margin-top: 64px;
+  padding: var(--margin);
+  border: 1px solid var(--line);
+  overflow: hidden;
+}

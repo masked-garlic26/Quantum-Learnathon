@@ -1,0 +1,854 @@
+.s7 {
+  position: absolute;
+  inset: 0;
+}
+/* Instant replay freezes the screen, but never the live wire: visits keep arriving. */
+.s7--still *:not(.s7__sheet):not(.s7__copy),
+.s7--still *::before,
+.s7--still *::after {
+  transition: none !important;
+  animation: none !important;
+}
+.s7__wire-area,
+.s7__bank,
+.s7__left {
+  transition: opacity var(--t-slow) var(--ease);
+}
+/* The end screen: everything else steps back. */
+.s7--end .s7__wire-area,
+.s7--end .s7__bank,
+.s7--end .s7__left {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* ---------- the live wire ---------- */
+.s7 {
+  /* Where things sit, in one place. --s7-wire comes from S7.wireY. */
+  --s7-left-w: calc(33.333vw - var(--margin) - 32px);
+  --s7-right: 33.333vw;
+  --s7-callout: calc(var(--s7-wire) + 38px);
+  --s7-bank: max(calc(var(--s7-wire) + 116px), 31vh);
+  --s7-head: 46px;
+}
+.s7__visitors {
+  position: absolute;
+  left: var(--margin);
+  top: var(--s7-wire);
+  width: calc(21vw - var(--margin) - 14px);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  color: var(--text-2);
+  line-height: 1.2;
+  transform: translateY(-50%);
+}
+.s7__devices {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  flex: none;
+}
+.s7__devices svg {
+  fill: none;
+  stroke: var(--text-2);
+  stroke-width: 1.4;
+}
+.s7__phone {
+  width: 13px;
+  height: 20px;
+}
+.s7__laptop {
+  width: 26px;
+  height: 18px;
+}
+.s7__wire {
+  position: absolute;
+  height: 0;
+  border-top: 1px solid var(--text-2);
+}
+/* A visit: a small sheet sliding to the Keeper over 1.6 seconds. */
+.s7__sheet {
+  position: absolute;
+  top: -31px;
+  left: 0;
+  width: 46px;
+  height: 60px;
+  background-color: var(--raised);
+  border: 1px solid var(--line);
+  border-left: 5px solid var(--line);
+  border-radius: 1px;
+  animation: s7-travel 1.6s linear forwards;
+}
+.s7__sheet--old {
+  border-left-color: var(--risk);
+}
+.s7__sheet--new {
+  border-left-color: var(--safe);
+}
+@keyframes s7-travel {
+  from {
+    left: 0;
+  }
+  to {
+    left: calc(100% - 46px);
+  }
+}
+/* E3: under his pile, in the left column. */
+.s7__counts {
+  position: absolute;
+  left: var(--margin);
+  top: var(--s7-counts);
+  white-space: nowrap;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  line-height: 1.3;
+}
+.s7__count--old {
+  color: var(--risk);
+}
+.s7__count--new {
+  color: var(--safe);
+}
+/* E2: the callout under the wire, and the legend at its right. */
+/* Never under the bank's label. */
+.s7__callout {
+  position: absolute;
+  left: var(--s7-right);
+  top: var(--s7-callout);
+  width: calc(88.5vw - 64px - var(--s7-right));
+  line-height: 1.25;
+}
+.s7__callout-text {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  animation: caption-in var(--t-mid) var(--ease) both;
+}
+.s7__old {
+  color: var(--risk);
+}
+.s7__new {
+  color: var(--safe);
+}
+.s7__legend {
+  display: flex;
+  gap: 28px;
+  line-height: 1.25;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--text-2);
+  line-height: 1.3;
+}
+.s7__legend li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  white-space: nowrap;
+}
+.s7__swatch {
+  width: 12px;
+  height: 16px;
+  background-color: var(--raised);
+  border: 1px solid var(--line);
+  border-left: 5px solid var(--risk);
+}
+.s7__swatch--new {
+  border-left-color: var(--safe);
+}
+.s7__problem {
+  position: absolute;
+  left: 33.333vw;
+  top: 6vh;
+  max-width: 46vw;
+  margin: 0;
+  padding: 12px 16px;
+  background: var(--bg);
+  border-left: 4px solid var(--risk);
+  font-size: var(--fs-caption);
+  z-index: 25;
+}
+
+/* ---------- left: what each button did, the relocking, the drop zone ---------- */
+.s7__left {
+  position: absolute;
+  left: var(--margin);
+  top: calc(var(--s7-counts) + 60px);
+  width: var(--s7-left-w);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+}
+.s7__said {
+  margin: 0;
+  font-weight: 500;
+  line-height: 1.3;
+  animation: caption-in var(--t-mid) var(--ease) both;
+}
+.s7__said--quiet {
+  font-weight: 400;
+  color: var(--text-2);
+}
+.s7__summary {
+  font-size: var(--fs-caption);
+}
+.s7__rule {
+  margin: 0 0 6px;
+  font-weight: 500;
+  padding-left: 14px;
+  border-left: 2px solid var(--line);
+  line-height: 1.2;
+  animation: caption-in var(--t-mid) var(--ease) both;
+}
+.s7__drop {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  width: 100%;
+  padding: 12px 16px;
+  border: 1px dashed var(--text-2);
+  border-radius: 2px;
+  cursor: pointer;
+}
+.s7__drop--over {
+  background: var(--raised);
+}
+.s7__drop-note {
+  font-size: var(--fs-small);
+}
+
+/* ---------- E1: the bank's files, visible from the start ---------- */
+.s7__bank {
+  position: absolute;
+  left: var(--s7-right);
+  right: var(--margin);
+  top: var(--s7-bank);
+}
+.s7__bank-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  height: var(--s7-head);
+}
+.s7__bank-title {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+.s7__bank-head .btn {
+  flex: none;
+  white-space: nowrap;
+  padding-block: 8px;
+}
+.s7__list {
+  /* Ends above the scene marks at every screen height. */
+  max-height: calc(100vh - var(--s7-bank) - var(--s7-head) - var(--margin) - 36px);
+  overflow-y: auto;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--line);
+}
+.s7__row {
+  position: relative;
+  border-bottom: 1px solid var(--line);
+  animation: caption-in var(--t-fast) var(--ease) both;
+}
+/* The edge: rust or sage, like the statements. */
+.s7__row::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 6px;
+  bottom: 6px;
+  width: 5px;
+  background: var(--line);
+  transition: background-color var(--t-mid) var(--ease);
+}
+.s7__row--risk::before {
+  background: var(--risk);
+}
+.s7__row--safe::before {
+  background: var(--safe);
+}
+/* Grain settles in on a relocked row. */
+.s7__row--relocked::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: var(--grain-url);
+  opacity: 0.12;
+  animation: s7-grain var(--t-slow) var(--ease) both;
+}
+@keyframes s7-grain {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 0.12;
+  }
+}
+/* E1: before the scan, every row is there, greyed: "Not checked yet". */
+.s7__row--unchecked {
+  color: var(--text-2);
+}
+.s7__row--unchecked .s7__row-btn {
+  color: var(--text-2);
+  cursor: default;
+}
+.s7__row--unchecked .s7__row-btn:hover {
+  background: none;
+}
+.s7__row--unchecked .s7__state {
+  font-weight: 400;
+}
+.s7__row-btn {
+  display: grid;
+  grid-template-columns: minmax(0, 30%) minmax(0, 1fr) auto;
+  gap: 24px;
+  align-items: center;
+  width: 100%;
+  /* Eleven rows always fit: the height comes from the room there is. */
+  height: clamp(25px, calc((100vh - var(--s7-bank) - var(--s7-head) - var(--margin) - 40px) / 11), 48px);
+  padding: 0 14px 0 22px;
+  font: inherit;
+  font-size: clamp(18px, 1.05vw, 20px);
+  color: var(--text);
+  text-align: left;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+.s7__row-btn:hover {
+  background: rgba(43, 43, 42, 0.04);
+}
+.s7__row-btn:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: -2px;
+}
+.s7__name,
+.s7__plain {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+/* UI-02: below 1600 wide the "what it is" line moves into the row's panel, so names never cut off. */
+@media (max-width: 1599px) {
+  .s7__row-btn {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .s7__row-btn .s7__plain {
+    display: none;
+  }
+  .s7__name {
+    white-space: normal;
+    line-height: 1.15;
+  }
+}
+
+/* V9 1.8: the bank, at the wire's end */
+.s7__bank3d {
+  position: absolute;
+  margin: 0;
+  width: clamp(120px, 10vw, 190px);
+  transform: translate(-50%, -36%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  z-index: 2;
+}
+.s7__bank3d-canvas {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  cursor: grab;
+  touch-action: none;
+}
+.s7__bank3d canvas {
+  width: 100% !important;
+  height: 100% !important;
+}
+.s7__bank3d figcaption {
+  margin-top: -4px;
+}
+.s7__b2-roof {
+  fill: var(--text);
+}
+.s7__b2-wall {
+  fill: var(--raised);
+  stroke: var(--line);
+}
+.s7__b2-base {
+  fill: var(--panel);
+}
+.s7__b2-lock rect {
+  stroke: none;
+}
+.s7__b2-lock path {
+  fill: none;
+  stroke-width: 1.6;
+}
+.s7__b2-lock--unchecked rect { fill: var(--line); }
+.s7__b2-lock--unchecked path { stroke: var(--line); }
+.s7__b2-lock--risk rect { fill: var(--risk); }
+.s7__b2-lock--risk path { stroke: var(--risk); }
+.s7__b2-lock--safe rect { fill: var(--safe); }
+.s7__b2-lock--safe path { stroke: var(--safe); }
+.s7__b2-lock--none rect { fill: var(--text-2); }
+.s7__b2-lock--none path { stroke: var(--text-2); }
+.s7__plain {
+  color: var(--text-2);
+}
+.s7__state {
+  font-weight: 500;
+  white-space: nowrap;
+}
+.s7__row--risk .s7__state {
+  color: var(--risk);
+}
+.s7__row--safe .s7__state {
+  color: var(--safe);
+}
+.s7__row--none .s7__state {
+  color: var(--text-2);
+}
+/* "Needs your team": the hatched mark. */
+.s7__row--team .s7__state {
+  padding: 1px 10px;
+  border: 1px solid var(--risk);
+  background-image: repeating-linear-gradient(135deg, transparent 0 5px, rgba(134, 56, 34, 0.22) 5px 6px);
+  animation: caption-in var(--t-mid) var(--ease) both;
+}
+
+/* ---------- the side panel ---------- */
+.s7__panel {
+  position: absolute;
+  right: var(--margin);
+  top: var(--s7-bank);
+  bottom: calc(var(--margin) + 40px);
+  width: min(40vw, 640px);
+  overflow-y: auto;
+  padding: 28px 32px;
+  background: var(--raised);
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  z-index: 26;
+  animation: caption-in var(--t-fast) var(--ease) both;
+}
+.s7__panel-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 24px;
+}
+.s7__panel h2 {
+  margin: 0;
+  font-size: var(--fs-caption);
+  font-weight: 600;
+}
+.s7__panel-plain {
+  margin: 8px 0 18px;
+  color: var(--text-2);
+}
+.s7__findings {
+  margin: 0 0 18px;
+  padding: 0;
+  list-style: none;
+}
+.s7__findings li {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 10px 0;
+  border-top: 1px solid var(--line);
+}
+.s7__where {
+  font-size: var(--fs-small);
+  color: var(--text-2);
+}
+.s7__panel-h {
+  margin: 18px 0 4px;
+  font-size: var(--fs-small);
+  font-weight: 600;
+  color: var(--text-2);
+}
+.s7__panel-p {
+  margin: 0;
+  line-height: 1.4;
+}
+.s7__panel-done {
+  color: var(--safe);
+}
+.s7__panel-note {
+  margin: 0 0 18px;
+  padding-left: 14px;
+  border-left: 2px solid var(--line);
+}
+
+/* ---------- the end screen ---------- */
+.s7__end {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.s7__name-big {
+  position: absolute;
+  left: var(--margin);
+  top: 30vh;
+  margin: 0;
+  font-size: var(--fs-huge);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  animation: caption-in var(--t-slow) var(--ease) both;
+}
+.s7__end-buttons {
+  position: absolute;
+  right: var(--margin);
+  bottom: calc(var(--margin) + 64px);
+  display: flex;
+  gap: 40px;
+  pointer-events: auto;
+  animation: caption-in var(--t-slow) var(--ease) 0.4s both;
+}
+
+/* Reduced motion: a visit appears at the middle of the wire and fades, instead of travelling. */
+@media (prefers-reduced-motion: reduce) {
+  .s7__sheet {
+    left: calc(50% - 23px);
+    animation: s7-blink 1.6s linear forwards;
+  }
+}
+@keyframes s7-blink {
+  0% {
+    opacity: 0;
+  }
+  20%,
+  75% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Each visit's copy splits off at the clamp as the sheet passes, and slides down the branch. */
+.s7__copy {
+  margin-top: -19px;
+  opacity: 0;
+  animation: s7-copy 0.62s var(--ease) 0.8s forwards;
+}
+@keyframes s7-copy {
+  0% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(var(--to)) scale(0.7);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .s7__copy {
+    animation: s7-copy-fade 0.4s linear 0.8s forwards;
+  }
+  @keyframes s7-copy-fade {
+    0%, 60% { opacity: 1; }
+    100% { opacity: 0; }
+  }
+}
+
+/* ---------- the Collector's dashboard, top left ---------- */
+.s7dash {
+  position: absolute;
+  left: calc(var(--margin) - 12px);
+  top: calc(var(--margin) / 2 - 8px);
+  width: calc(var(--s7-left-w) + 24px);
+  z-index: 27;
+}
+.s7dash__line {
+  padding: 4px 12px;
+  font: inherit;
+  color: var(--text);
+  background: none;
+  border: 1px solid transparent;
+  border-radius: 2px;
+  cursor: pointer;
+}
+.s7dash__line:hover,
+.s7dash--open .s7dash__line {
+  border-color: var(--line);
+}
+.s7dash__line::after {
+  content: " ▾";
+  color: var(--text-2);
+}
+.s7dash--open .s7dash__line::after {
+  content: " ▴";
+}
+.s7dash__line:focus-visible {
+  outline: 2px solid var(--text);
+}
+.s7dash--open {
+  /* Over the left column, never down to the caption (the bottom is set from the caption's top). */
+  bottom: calc(var(--margin) + 150px);
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  box-shadow: 0 18px 40px -24px rgba(43, 43, 42, 0.35);
+  animation: caption-in var(--t-fast) var(--ease) both;
+}
+.s7dash--open .s7dash__line {
+  align-self: flex-start;
+  margin: 4px 0 0;
+  border-color: transparent;
+}
+.s7dash__body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 4px 12px 12px;
+  line-height: 1.3;
+}
+.s7dash__count {
+  margin: 0;
+}
+.s7dash__count--old,
+.s7dash__copy--old {
+  color: var(--risk);
+}
+.s7dash__count--new,
+.s7dash__copy--new {
+  color: var(--safe);
+}
+.s7dash__head {
+  margin: 8px 0 2px;
+  font-size: var(--fs-small);
+  font-weight: 600;
+  color: var(--text-2);
+}
+.s7dash__latest {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  white-space: nowrap;
+  overflow: hidden;
+}
+.s7dash__latest li {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.s7dash__hex {
+  display: grid;
+  justify-content: start;
+  column-gap: 0.6em;
+  color: var(--text-2);
+  opacity: 0.75;
+}
+.s7dash__ks {
+  opacity: 1;
+  font-weight: 600;
+}
+.s7dash__ks--old {
+  color: var(--risk);
+}
+.s7dash__ks--new {
+  color: var(--safe);
+}
+.s7dash__note {
+  margin: 6px 0 0;
+}
+.s7dash__last {
+  margin: 12px 0 0;
+  font-weight: 500;
+}
+
+/* ---------- the relocking, one row at a time ---------- */
+.s7story {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  line-height: 1.3;
+  animation: caption-in var(--t-mid) var(--ease) both;
+}
+.s7story__file {
+  margin: 0;
+  font-size: var(--fs-small);
+  font-weight: 400;
+  color: var(--text-2);
+}
+.s7story__file-parts {
+  display: flex;
+  gap: 14px;
+  align-items: stretch;
+}
+.s7story__box,
+.s7story__env {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  background-color: var(--raised);
+}
+.s7story__box {
+  flex: none;
+  border-left: 5px solid var(--safe);
+}
+.s7story__box-name {
+  font-weight: 600;
+}
+.s7story__box-sub {
+  color: var(--safe);
+}
+.s7story__size {
+  color: var(--text-2);
+}
+.s7story__envs {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  display: grid;
+}
+/* The two envelopes sit in the same place: the new one fades in over the old. */
+.s7story__env {
+  grid-area: 1 / 1;
+  transition: opacity var(--t-mid) var(--ease), transform var(--t-mid) var(--ease);
+}
+.s7story__env--old {
+  border-left: 5px solid var(--risk);
+}
+.s7story__env--gone {
+  opacity: 0;
+  transform: translateY(8px);
+}
+.s7story__env--new {
+  border-left: 5px solid var(--safe);
+  opacity: 0;
+  transform: translateY(-8px);
+}
+.s7story__env--on {
+  opacity: 1;
+  transform: none;
+}
+/* The small key: in the old envelope, lifted out, then in the new one. */
+.s7story__key {
+  position: absolute;
+  right: 8px;
+  top: -14px;
+  width: 30px;
+  z-index: 1;
+  transition: transform var(--t-mid) var(--ease);
+}
+.s7story__key svg {
+  display: block;
+  fill: none;
+  stroke: var(--text);
+  stroke-width: 1.6;
+}
+.s7story__key--lifted {
+  transform: translateY(-14px);
+}
+.s7story__check {
+  margin: 0;
+  color: var(--safe);
+  font-weight: 500;
+}
+.s7story__why {
+  margin: 0;
+}
+.s7story__rest {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0;
+}
+.s7story__nowrap {
+  white-space: nowrap;
+}
+.s7story__marks {
+  display: flex;
+  gap: 4px;
+}
+.s7story__mark {
+  width: 12px;
+  height: 16px;
+  background-color: var(--raised);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--risk);
+  transition: border-color var(--t-fast) var(--ease);
+}
+.s7story__mark--new {
+  border-left-color: var(--safe);
+}
+.s7story__line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+  margin: 0;
+}
+.s7story__arrow {
+  color: var(--text-2);
+}
+.s7story__old,
+.s7story__proof--old {
+  color: var(--risk);
+}
+.s7story__new,
+.s7story__proof--new {
+  color: var(--safe);
+}
+.s7story__proof {
+  margin: 0;
+}
+.s7story__done {
+  margin: 0;
+  font-weight: 500;
+}
+@media (prefers-reduced-motion: reduce) {
+  .s7story__env,
+  .s7story__key {
+    transition: opacity var(--t-mid) linear;
+    transform: none !important;
+  }
+}
+
+/* In the bank his pile reaches the wire, and the visitors' label sits above:
+   his name goes beside him, to the left, at chest height. */
+body:has(.s7) .collector__name {
+  bottom: 22px;
+  right: calc(100% + 72px);
+}
+.s7__count--other {
+  color: var(--text-2);
+}
+
+/* UI-02: on short screens the settings line is said again by the proof under it (read off the wire), so it steps aside. */
+@media (max-height: 700px) {
+  .s7__left .s7story__line {
+    display: none;
+  }
+  .s7__left {
+    gap: 10px;
+  }
+}
+
+/* The cast layer sits above the scene: while the Collector panel is open, his figure (under it) is hidden. */
+.s7-dash-open .cast__member[data-who="collector"] {
+  visibility: hidden !important;
+}

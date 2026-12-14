@@ -1,0 +1,12 @@
+.placeholder {
+  position: absolute;
+  inset: 0;
+  border: 1px dashed var(--line);
+  border-radius: 2px;
+}
+.placeholder__label {
+  position: absolute;
+  right: 24px;
+  top: 20px;
+  color: var(--text-2);
+}

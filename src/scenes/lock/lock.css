@@ -1,0 +1,260 @@
+.s1 {
+  position: absolute;
+  inset: 0;
+  /* The drifting 617-digit number stays inside the scene's area, clear of the caption column. */
+  overflow: hidden;
+}
+.s1--instant *,
+.s1--instant *::after {
+  transition: none !important;
+  animation: none !important;
+}
+
+/* A prime from the tray: a small raised tile, moved by left/top. */
+.s1__chip {
+  position: absolute;
+  width: 76px;
+  height: 64px;
+  margin: -32px 0 0 -38px;
+  font-size: 32px;
+  font-weight: 500;
+  color: var(--text);
+  background: var(--raised);
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  cursor: pointer;
+  transition:
+    left var(--t-slow) var(--ease),
+    top var(--t-slow) var(--ease),
+    opacity var(--t-mid) var(--ease),
+    transform var(--t-slow) var(--ease),
+    border-color var(--t-fast) var(--ease);
+}
+.s1__chip:hover {
+  border-color: var(--text-2);
+}
+/* The two picked primes are the bank's secret: burgundy (V9 1.7). */
+.s1__chip--picked,
+.s1__chip--hidden {
+  color: var(--secret);
+  border-color: var(--secret);
+  cursor: default;
+}
+.s1__chip--gone {
+  opacity: 0;
+  pointer-events: none;
+}
+/* 5 and 11 slide behind the Keeper (the cast layer sits above), then fade. */
+.s1__chip--hidden {
+  opacity: 0;
+  transform: scale(0.6);
+  pointer-events: none;
+  transition:
+    left var(--t-slow) var(--ease),
+    top var(--t-slow) var(--ease),
+    transform var(--t-slow) var(--ease),
+    opacity var(--t-mid) var(--ease) var(--t-slow);
+}
+
+.s1__op {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  font-size: 32px;
+  opacity: 0;
+  transition: opacity var(--t-mid) var(--ease);
+}
+.s1__op--on {
+  opacity: 1;
+  transition-delay: var(--t-slow);
+}
+
+/* N. Small in the equation, large in public, then the real 617 digits. */
+.s1__n {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  font-size: 32px;
+  font-weight: 500;
+  white-space: nowrap;
+  opacity: 0;
+  transition:
+    left var(--t-slow) var(--ease),
+    top var(--t-slow) var(--ease),
+    font-size var(--t-slow) var(--ease),
+    opacity var(--t-mid) var(--ease);
+}
+/* N appears once the two primes have landed. */
+.s1__n--on {
+  opacity: 1;
+  transition-delay: 0s, 0s, 0s, var(--t-slow);
+}
+.s1__n--public {
+  font-size: var(--fs-huge);
+}
+.s1__n-real {
+  display: none;
+}
+/* The real number runs off both edges of the screen, drifting slowly. */
+.s1__n--real {
+  font-size: clamp(24px, 1.6vw, 30px);
+  font-weight: 400;
+  letter-spacing: 0.02em;
+}
+.s1__n--real .s1__n-small {
+  display: none;
+}
+.s1__n--real .s1__n-real {
+  display: inline-block;
+  animation:
+    caption-in var(--t-mid) var(--ease) both,
+    s1-drift 60s linear both;
+}
+@keyframes s1-drift {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-1800px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .s1__n--real .s1__n-real {
+    animation: none;
+  }
+}
+
+.s1__label {
+  position: absolute;
+  color: var(--text-2);
+  white-space: nowrap;
+}
+.s1__label--center {
+  transform: translateX(-50%);
+}
+.s1__note {
+  position: absolute;
+  font-size: var(--fs-caption);
+  animation: caption-in var(--t-mid) var(--ease) both;
+}
+
+.s1__undo {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.s1__steppers {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  font-size: 32px;
+}
+.s1__stepper {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  background: var(--raised);
+}
+.s1__step {
+  width: 52px;
+  height: 60px;
+  font: inherit;
+  font-size: 28px;
+  color: var(--text);
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+.s1__step:hover {
+  background: var(--panel);
+}
+.s1__step:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: -2px;
+}
+.s1__step-value {
+  min-width: 56px;
+  text-align: center;
+}
+.s1__guess {
+  margin: 0;
+  font-size: var(--fs-caption);
+}
+.s1__links {
+  display: flex;
+  gap: 32px;
+}
+
+/* V9 2.5: the prime bricks */
+.s1bricks {
+  position: absolute;
+  margin: 0;
+  width: clamp(170px, 13vw, 250px);
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  animation: caption-in var(--t-mid) var(--ease) both;
+}
+.s1bricks__canvas {
+  display: block;
+  width: 100%;
+  aspect-ratio: 2 / 1;
+}
+.s1bricks canvas {
+  width: 100% !important;
+  height: 100% !important;
+}
+.s1bricks__words {
+  margin: 4px 0 0;
+  text-align: center;
+  line-height: 1.25;
+}
+.s1b2d {
+  width: 100%;
+  aspect-ratio: 2 / 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+.s1b2d__block {
+  padding: 10px 26px;
+  background: #6f6c66;
+  color: #fff;
+  font-size: var(--fs-takeaway);
+  border-radius: 2px;
+}
+.s1b2d__brick {
+  padding: 8px 16px;
+  background: var(--secret);
+  color: #fff;
+  font-size: var(--fs-caption);
+  border-radius: 2px;
+}
+
+/* Short screens: smaller steppers, so "Now undo it" fits beside Go deeper with its words and link on screen. */
+@media (max-height: 760px) {
+  .s1__undo {
+    gap: 8px;
+  }
+  .s1__steppers {
+    gap: 12px;
+    font-size: 24px;
+  }
+  .s1__step {
+    width: 40px;
+    height: 44px;
+    font-size: 22px;
+  }
+  .s1__step-value {
+    min-width: 40px;
+  }
+}
+/* Short screens: the public N stays whole under the top edge. */
+@media (max-height: 760px) {
+  .s1__n--public:not(.s1__n--real) {
+    font-size: 64px;
+    transform: translate(-50%, -32%);
+  }
+}

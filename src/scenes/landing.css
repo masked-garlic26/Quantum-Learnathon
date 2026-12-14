@@ -1,0 +1,55 @@
+.landing {
+  position: absolute;
+  inset: var(--margin);
+  right: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.landing__name {
+  font-size: clamp(104px, calc(104px + 40 * (100vw - 1366px) / 554), 144px);
+  letter-spacing: -0.035em;
+  line-height: 0.95;
+}
+.landing__pitch {
+  margin-top: 32px;
+  max-width: 13em;
+  color: var(--text-2);
+  font-weight: 400;
+}
+.landing__actions {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  gap: 40px;
+}
+
+/* V11: the landing over the 3D padlock field: light text on the dark stage. */
+.landing__stage {
+  z-index: 0;
+}
+.landing--3d {
+  z-index: 1;
+}
+.landing--3d .landing__name {
+  color: #f4f1ea;
+}
+.landing--3d .landing__pitch {
+  color: #cfccc6;
+}
+.landing--3d .btn--main {
+  background: #f4f1ea;
+  color: #141413;
+}
+.landing--3d .link {
+  color: #f4f1ea;
+}
+.landing__stage::before {
+  /* a soft dark scrim behind the words, for contrast over the field */
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: linear-gradient(90deg, rgba(20, 20, 19, 0.92) 0%, rgba(20, 20, 19, 0.7) 32%, rgba(20, 20, 19, 0) 55%);
+}

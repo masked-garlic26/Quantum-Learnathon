@@ -1,0 +1,295 @@
+/* ---------- The cast layer, above the scenes ---------- */
+
+.cast {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 20;
+}
+.cast__member {
+  position: absolute;
+  visibility: hidden;
+  --s: 1;
+}
+/* Names under the cast: never under 18px, however the member is scaled. */
+.cast__label {
+  position: absolute;
+  left: 50%;
+  top: 100%;
+  transform: translateX(-50%) scale(calc(1 / var(--s)));
+  transform-origin: top center;
+  margin-top: calc(8px / var(--s));
+  font-size: var(--fs-small);
+  line-height: 1.25;
+  color: var(--text-2);
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+/* ---------- The statement: one prop through the whole film ---------- */
+
+.statement {
+  position: relative;
+  width: 300px;
+  height: 400px;
+  padding: 28px 28px 24px;
+  background-color: var(--raised);
+  border-radius: 3px;
+  /* the only shadow anywhere: soft and tight */
+  box-shadow:
+    0 1px 2px rgba(43, 43, 42, 0.12),
+    0 4px 10px rgba(43, 43, 42, 0.1);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.statement__edge {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 6px;
+  background: var(--risk);
+  transform-origin: top;
+}
+.statement__bank {
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.statement__sub {
+  color: var(--text-2);
+  margin-bottom: 20px;
+}
+.statement__rows {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex: 1;
+}
+.statement__row {
+  position: relative;
+  height: 26px;
+  white-space: nowrap;
+}
+.statement__row--name {
+  margin-bottom: 8px;
+  font-weight: 500;
+}
+.statement__row--total {
+  margin-top: auto;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+  height: 74px;
+}
+.statement__row--total .statement__open {
+  flex-direction: column;
+  gap: 2px;
+}
+.statement__row--total .statement__open > span:first-child {
+  color: var(--text-2);
+}
+.statement__row--total .statement__open > .mono {
+  font-size: 26px;
+  font-weight: 500;
+}
+.statement__open {
+  display: flex;
+  justify-content: space-between;
+}
+.statement__cipher {
+  position: absolute;
+  inset: 0;
+  font-family: var(--mono);
+  color: var(--text-2);
+  letter-spacing: 0.02em;
+  overflow: hidden;
+}
+.statement__row--total .statement__cipher {
+  top: 12px;
+}
+.statement__row[data-locked="1"] .statement__open {
+  visibility: hidden;
+}
+.statement__row[data-locked="0"] .statement__cipher {
+  visibility: hidden;
+}
+
+/* ---------- The bank (the Keeper) ---------- */
+
+.keeper {
+  position: relative;
+  width: 120px;
+  height: 120px;
+}
+.keeper__svg {
+  display: block;
+  width: 120px;
+  height: 120px;
+  overflow: visible;
+}
+
+/* ---------- The padlock on the statement ---------- */
+
+.statement__lock {
+  position: absolute;
+  top: 22px;
+  right: 24px;
+  width: 34px;
+  height: 50px;
+  overflow: visible;
+  visibility: hidden;
+}
+
+/* ---------- The Collector ---------- */
+
+.collector {
+  position: relative;
+  width: 110px;
+}
+/* The thief stands to the left of his pile; the box stays centred on the pile. */
+.collector__figure {
+  position: absolute;
+  right: calc(100% + 14px);
+  bottom: 0;
+  width: 48px;
+  height: 72px;
+}
+/* His name sits above his head, so it never runs into the pile's label. */
+.collector__name {
+  left: auto;
+  top: auto;
+  bottom: 72px;
+  /* Its right edge lines up with his figure, so a tall pile never covers it. */
+  right: calc(100% + 14px);
+  margin: 0 0 calc(6px / var(--s));
+  transform: scale(calc(1 / var(--s)));
+  transform-origin: bottom right;
+}
+/* Under the pile, starting at its left edge, so it never runs into his name. */
+.collector__pile {
+  left: 0;
+  transform: scale(calc(1 / var(--s)));
+  transform-origin: top left;
+}
+.collector__stack {
+  position: relative;
+  width: 110px;
+}
+.collector__sheet {
+  position: absolute;
+  left: 0;
+  width: 110px;
+  height: 4px;
+  background-color: var(--raised);
+  border: 1px solid var(--line);
+  border-radius: 1px;
+}
+.collector__sheet--opened {
+  border-left: 4px solid var(--risk);
+}
+.collector__sheet--lattice {
+  border-left: 4px solid var(--safe);
+}
+
+/* ---------- The Listener ---------- */
+
+.listener {
+  position: relative;
+  width: 160px;
+  height: 160px;
+}
+.listener__svg {
+  display: block;
+  width: 160px;
+  height: 160px;
+  overflow: visible;
+}
+.listener__chip rect {
+  fill: var(--text);
+}
+.listener__chip .listener__die {
+  fill: none;
+  stroke: var(--panel);
+  stroke-width: 1.5;
+}
+.listener__label--long {
+  color: var(--text);
+  font-weight: 500;
+}
+.listener circle {
+  fill: none;
+  stroke: var(--text);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+/* ---------- The tap: a clamp on the wire, a solid branch down to the Collector ---------- */
+
+.tap__branch {
+  position: absolute;
+  width: 0;
+  border-left: 2px solid var(--text-2);
+  margin-left: -1px;
+}
+.tap__clamp {
+  position: absolute;
+  width: 34px;
+  height: 30px;
+  margin: -15px 0 0 -15px;
+  overflow: visible;
+  z-index: 3;
+}
+.tap__clamp rect {
+  fill: var(--text);
+}
+.tap__clamp .tap__bolt {
+  fill: var(--panel);
+}
+/* A copy splitting off at the clamp and sliding down the branch. */
+.tap__copy {
+  position: absolute;
+  width: 30px;
+  height: 38px;
+  margin-left: -15px;
+  background: var(--raised);
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  pointer-events: none;
+}
+.tap__copy--old {
+  border-left: 4px solid var(--risk);
+}
+.tap__copy--new {
+  border-left: 4px solid var(--safe);
+}
+
+/* A copy flipping open, one after another (Scene 2). Reduced motion: a short fade. */
+.collector__sheet--flip {
+  animation: sheet-flip 0.26s var(--ease) both;
+}
+.collector--instant .collector__sheet--flip {
+  animation: none;
+}
+@keyframes sheet-flip {
+  from {
+    transform: scaleY(-1);
+    background-color: var(--panel);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .collector__sheet--flip {
+    animation: sheet-fade 0.2s linear both;
+  }
+  @keyframes sheet-fade {
+    from {
+      opacity: 0.3;
+    }
+  }
+}
+/* The Listener's first label may wrap onto two lines, so it stays narrow. */
+.listener__label--long {
+  text-align: center;
+}

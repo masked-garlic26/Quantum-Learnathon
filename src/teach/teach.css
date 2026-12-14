@@ -1,0 +1,176 @@
+/* A lesson card: covers the scene's view in Drive, opaque, calm. */
+.film__teach .teach {
+  position: absolute;
+  left: 33.333vw;
+  right: var(--margin);
+  top: var(--margin);
+  bottom: calc(var(--margin) + 48px);
+  z-index: 25;
+}
+/* Scene 7 has no headline column: a plain page covers the scene, the card sits where it does elsewhere. */
+.film__teach--full::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 24;
+  background: var(--bg);
+}
+.teach {
+  background: var(--bg);
+  font-size: var(--fs-button);
+  line-height: 1.4;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  animation: teach-in var(--t-mid) var(--ease) both;
+}
+@keyframes teach-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+.teach__cols {
+  display: flex;
+  gap: 28px;
+  min-height: 0;
+}
+.teach__words {
+  flex: 1 1 60%;
+  min-width: 0;
+}
+.teach__picture {
+  flex: 1 1 40%;
+  min-width: 0;
+  margin: 0;
+}
+.teach__picture figcaption {
+  margin-top: 6px;
+}
+.teach__head {
+  font-size: var(--fs-small);
+  font-weight: 500;
+  color: var(--text-2);
+  margin: 0 0 4px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.teach__list {
+  margin: 0 0 10px;
+  padding-left: 1.3em;
+}
+.teach__list li {
+  margin-bottom: 3px;
+}
+.teach__after {
+  margin: 0;
+}
+.teach__formula {
+  border-top: 1px solid var(--line);
+  padding-top: 10px;
+}
+.teach__expr {
+  font-size: var(--fs-caption);
+  margin: 0 0 6px;
+}
+.teach__parts {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2px 24px;
+}
+.teach__sym {
+  font-weight: 500;
+}
+
+/* pictures */
+.teach__svg {
+  width: 100%;
+  max-height: 34vh;
+}
+.teach__svg-text {
+  font-family: var(--sans);
+  font-size: 11px;
+  fill: var(--text-2);
+}
+.teach__crate {
+  fill: var(--raised);
+  stroke: var(--text-2);
+}
+.teach__left {
+  fill: var(--text);
+}
+.teach__leg {
+  stroke: var(--line);
+  stroke-width: 2;
+  stroke-dasharray: 4 3;
+}
+.teach__ruler {
+  stroke: var(--text);
+  stroke-width: 3;
+}
+.teach__dot {
+  fill: var(--text);
+}
+.teach__jobs {
+  display: flex;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+.teach__job {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+.teach__job svg {
+  width: 72px;
+}
+.teach__icon {
+  fill: none;
+  stroke: var(--text);
+  stroke-width: 2.5;
+}
+.teach__bricks {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.teach__brick-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.teach__brick-n {
+  min-width: 2.2em;
+  text-align: right;
+}
+.teach__brick {
+  display: inline-block;
+  min-width: 34px;
+  padding: 3px 8px;
+  text-align: center;
+  background: var(--raised);
+  border: 1px solid var(--line);
+  border-radius: 3px;
+}
+.teach__brick--secret {
+  color: var(--secret);
+  border-color: var(--secret);
+}
+.teach__brick-note {
+  margin-left: 6px;
+}
+.teach__clue {
+  font-size: var(--fs-caption);
+}
+.teach__e {
+  text-decoration: underline wavy var(--text-2);
+}
+.teach__clue-key {
+  font-family: var(--sans);
+  font-size: var(--fs-small);
+  margin-top: 6px;
+}

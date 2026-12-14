@@ -1,0 +1,61 @@
+.film {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* Headline top left, in the left third. */
+.film__head {
+  position: absolute;
+  left: var(--margin);
+  top: var(--margin);
+  width: calc(33.333vw - var(--margin) - 24px);
+  z-index: 30;
+  animation: caption-in var(--t-mid) var(--ease) both;
+}
+/* The entrance animation holds the head's own opacity, so fade its children. */
+.film__head > * {
+  transition: opacity var(--t-slow) var(--ease);
+}
+.film__head--gone > * {
+  opacity: 0;
+}
+.film__small {
+  margin: 24px 0 0;
+  color: var(--text-2);
+}
+.film__small--full {
+  position: absolute;
+  left: var(--margin);
+  top: calc(var(--margin) / 2);
+  z-index: 30;
+}
+
+/* The thing to play with fills the right two thirds. */
+.film__view {
+  position: absolute;
+  left: 33.333vw;
+  right: var(--margin);
+  top: var(--margin);
+  bottom: calc(var(--margin) + 48px);
+  z-index: 10;
+}
+.film__view--full {
+  inset: 0;
+}
+
+/* Caption bottom left, in the left third. */
+.film .caption {
+  z-index: 30;
+  max-width: calc(33.333vw - var(--margin) - 24px);
+}
+.film .caption--huge {
+  max-width: calc(100vw - 2 * var(--margin) - 320px);
+}
+
+.film .deeper-link,
+.film .scene-marks,
+.film .top-right {
+  z-index: 40;
+}

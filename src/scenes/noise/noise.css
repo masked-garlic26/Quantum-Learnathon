@@ -1,0 +1,148 @@
+.s5 {
+  position: absolute;
+  inset: 0;
+}
+.s5--still *,
+.s5--still *::after {
+  transition: none !important;
+  animation: none !important;
+}
+.s5__label {
+  margin: 0 0 10px;
+}
+
+.s5__secret {
+  position: absolute;
+}
+.s5__cells {
+  position: relative;
+  display: flex;
+  gap: 8px;
+}
+/* A covered number: raised paper with the hatch, nothing readable. */
+.s5__cell {
+  width: 46px;
+  height: 56px;
+  border: 1px solid var(--secret-line);
+  border-radius: 2px;
+  background-color: var(--panel);
+  background-image: repeating-linear-gradient(135deg, transparent 0 5px, rgba(43, 43, 42, 0.18) 5px 6px);
+}
+
+.s5__clues {
+  position: absolute;
+}
+.s5__clue {
+  margin: 0 0 8px;
+  font-size: clamp(18px, 1.35vw, 24px);
+  white-space: nowrap;
+  animation: caption-in var(--t-mid) var(--ease) both;
+}
+
+.s5__meters {
+  position: absolute;
+  display: flex;
+  gap: 28px;
+}
+.s5__meter {
+  width: 132px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.s5__bar {
+  position: relative;
+  width: 56px;
+  height: 40vh;
+  border: 1px solid var(--text-2);
+  border-radius: 2px;
+  background: var(--raised);
+  animation: caption-in var(--t-mid) var(--ease) both;
+}
+.s5__fill {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: var(--text);
+  transition: height 0.25s var(--ease);
+}
+.s5__who {
+  margin: 14px 0 4px;
+  font-weight: 600;
+}
+.s5__reading {
+  margin: 0;
+  font-size: var(--fs-caption);
+  line-height: 1.25;
+  min-height: 2.5em;
+}
+
+.s5__slider {
+  position: absolute;
+  width: 43vw;
+}
+.s5__note {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  margin: 0;
+}
+
+/* V9 2.2: the real counts under each meter, and one legend for both. */
+.s5__meters {
+  flex-wrap: wrap;
+  width: 292px;
+}
+.s5__reading {
+  min-height: 1.25em;
+}
+.s5__count {
+  margin: 2px 0 0;
+  line-height: 1.25;
+}
+.s5__legend {
+  flex-basis: 100%;
+  margin: 6px 0 0;
+  line-height: 1.3;
+}
+.s5__stop {
+  font: inherit;
+  color: var(--text);
+  background: none;
+  border: 0;
+  border-bottom: 1px solid var(--text-2);
+  padding: 0;
+  cursor: pointer;
+}
+@media (max-height: 800px) {
+  .s5__bar {
+    height: 30vh;
+  }
+}
+.s5__meters {
+  width: max(292px, 22vw);
+}
+.s5__meters .s5__meter {
+  width: calc((100% - 28px) / 2);
+}
+@media (min-height: 801px) {
+  .s5__bar {
+    height: 36vh;
+  }
+}
+
+/* ---------- V9 3.6: points in fog, the ruler and the magnet, between the clues and the slider ---------- */
+.s5__three {
+  position: absolute;
+  margin: 0;
+  pointer-events: none;
+  animation: caption-in var(--t-mid) var(--ease) both;
+}
+.s5__three-canvas,
+.s5__three canvas,
+.s5__three-flat {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+}

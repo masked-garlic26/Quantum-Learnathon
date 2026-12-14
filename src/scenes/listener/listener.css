@@ -1,0 +1,336 @@
+/* Scene 3: the walkthrough. A card (the numbers) beside a visual (crates,
+   staircase, ripple tank, bars). The cast sits in a row along the top. */
+.s3w {
+  position: absolute;
+  inset: 0;
+  font-size: var(--fs-button);
+  line-height: 1.35;
+}
+.s3w--instant *,
+.s3w--instant *::before,
+.s3w--instant *::after {
+  transition: none !important;
+  animation: none !important;
+}
+
+/* "7 of 19", with a dot per part, top left of the view */
+.s3w__progress {
+  position: absolute;
+  left: 0;
+  top: 0;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: var(--fs-small);
+}
+.s3w__dots {
+  display: flex;
+  gap: 3px;
+}
+.s3w__dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  border: 1px solid var(--text-2);
+}
+.s3w__dot--on {
+  background: var(--text-2);
+}
+
+.s3w__panel {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: max(40px, calc(26vh - var(--margin)));
+  bottom: 44px; /* clear of Go deeper */
+  display: flex;
+  gap: 28px;
+  align-items: flex-start;
+  animation: s3w-in var(--t-mid) var(--ease) both;
+}
+@keyframes s3w-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+.s3w__card {
+  flex: 1 1 58%;
+  max-height: 100%;
+  min-width: 0;
+}
+.s3w__card p {
+  margin: 0 0 10px;
+}
+.s3w__visual {
+  flex: 1 1 42%;
+  min-width: 0;
+  margin: 0;
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  max-height: 100%;
+}
+.s3w__visual figcaption {
+  font-size: var(--fs-small);
+  margin-top: 6px;
+}
+.s3w__3d {
+  flex: 1 1 auto;
+  min-height: 160px;
+  cursor: grab;
+  touch-action: none;
+}
+.s3w__3d:active {
+  cursor: grabbing;
+}
+.s3w__3d canvas {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+}
+.s3w__2d {
+  flex: 1 1 auto;
+  min-height: 0;
+  width: 100%;
+  max-height: 100%;
+}
+
+/* 2D fallback marks */
+.s3w__crate {
+  fill: none;
+  stroke: var(--text-2);
+  stroke-width: 0.8;
+}
+.s3w__block {
+  fill: var(--panel);
+  stroke: var(--line);
+  stroke-width: 0.3;
+}
+.s3w__block--left {
+  fill: var(--text);
+}
+.s3w__step {
+  fill: var(--panel);
+}
+.s3w__step--one {
+  fill: var(--text);
+}
+.s3w__step--mark {
+  fill: var(--safe);
+}
+.s3w__wave {
+  fill: none;
+  stroke: var(--text);
+  stroke-width: 2;
+}
+.s3w__axis {
+  stroke: var(--line);
+}
+.s3w__bar {
+  fill: var(--text);
+}
+.s3w__ideal {
+  fill: none;
+  stroke: var(--safe);
+  stroke-dasharray: 3 2;
+  stroke-width: 1;
+}
+
+/* the goal */
+.s3w__big {
+  font-size: var(--fs-takeaway);
+  font-weight: 500;
+  margin-right: 12px;
+}
+
+/* definitions: "N = 55 ← the bank's public number" */
+.s3w__defs {
+  margin: 0 0 12px;
+}
+.s3w__defs dt {
+  font-size: var(--fs-caption);
+  font-weight: 500;
+}
+.s3w__defs dd {
+  margin: 2px 0 0;
+  color: var(--text-2);
+}
+.s3w__line {
+  margin: 0 0 10px;
+}
+.s3w__bad {
+  font-size: var(--fs-small);
+}
+.s3w__card p.s3w__tight {
+  margin: 0 0 2px;
+}
+.s3w__note {
+  font-size: var(--fs-small);
+  color: var(--text-2);
+}
+
+/* prime bricks: 12 = [2][2][3]; the shared ones get a heavy outline */
+.s3w__bricks {
+  display: inline-flex;
+  gap: 3px;
+  vertical-align: middle;
+}
+.s3w__brick {
+  display: inline-block;
+  min-width: 30px;
+  padding: 1px 6px;
+  text-align: center;
+  background: var(--raised);
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  font-size: var(--fs-small);
+}
+.s3w__brick--shared {
+  border: 2px solid var(--text);
+  font-weight: 500;
+}
+.s3w__brick--secret {
+  color: var(--secret);
+}
+
+/* starting-number choice and the steppers, Drive only */
+.s3w__choose,
+.s3w__try {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+}
+.s3w__start[aria-pressed="true"] {
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.s3w__stepper {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-right: 12px;
+}
+.s3w__stepper .mono {
+  min-width: 2.2em;
+  text-align: center;
+}
+.s3w__arith {
+  margin-top: 6px;
+  font-size: var(--fs-small);
+}
+
+/* the rows */
+.s3w__rows {
+  list-style: none;
+  margin: 0 0 8px;
+  padding: 0;
+}
+.s3w__row {
+  display: grid;
+  grid-template-columns: 1.6em 1fr 2.4em;
+  gap: 8px;
+  font-size: var(--fs-small);
+  align-items: baseline;
+  padding: 3px 0;
+  border-bottom: 1px solid var(--line);
+  color: var(--text-2);
+}
+.s3w__row--head {
+  font-size: var(--fs-small);
+  border-bottom-color: var(--text-2);
+}
+.s3w__row--gap {
+  display: block;
+  border-bottom: 0;
+}
+.s3w__row--on {
+  color: var(--text);
+}
+.s3w__row strong {
+  text-align: right;
+  color: var(--text);
+}
+.s3w__work {
+  display: flex;
+  flex-direction: column;
+}
+.s3w__long {
+  font-size: var(--fs-small);
+  color: var(--text-2);
+  overflow-wrap: anywhere;
+}
+
+/* the repeat, lined up */
+.s3w__line-up {
+  border-collapse: collapse;
+  margin: 0 0 12px;
+}
+.s3w__line-up th {
+  font-weight: 400;
+  color: var(--text-2);
+  text-align: left;
+  padding-right: 10px;
+  font-size: var(--fs-small);
+}
+.s3w__line-up td {
+  padding: 2px 8px;
+  text-align: center;
+  border-left: 1px solid var(--line);
+}
+.s3w__one {
+  font-weight: 500;
+  background: var(--raised);
+}
+.s3w__half {
+  outline: 2px solid var(--safe);
+  outline-offset: -2px;
+}
+.s3w__gcd .s3w__line {
+  margin-bottom: 6px;
+}
+.s3w__found {
+  font-size: var(--fs-caption);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.s3w__prime {
+  font-weight: 500;
+  padding: 2px 10px;
+  border: 2px solid currentColor;
+  border-radius: 3px;
+}
+
+/* the circuit's five parts */
+.s3w__parts {
+  margin: 0;
+  padding-left: 1.4em;
+}
+.s3w__parts li {
+  margin-bottom: 8px;
+}
+
+/* the formula, last, with arrows to the words */
+.s3w__formula {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+}
+.s3w__formula-main {
+  font-size: var(--fs-takeaway);
+  margin: 0 0 6px;
+}
+.s3w__arrows {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2px 16px;
+  font-size: var(--fs-small);
+}

@@ -1,0 +1,12 @@
+.bridge {
+  position: absolute;
+  left: var(--margin);
+  bottom: var(--margin);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 40px;
+}
+.bridge__line {
+  max-width: 18em;
+}
