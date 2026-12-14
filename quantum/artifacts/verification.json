@@ -1,0 +1,300 @@
+{
+ "checks": {
+  "multipliers are permutations of the full target basis, x -> a^(2^j) x mod N": {
+   "ok": true
+  },
+  "controlled powers equal a^(2^j) mod N": {
+   "ok": true
+  },
+  "inverse QFT undoes the QFT": {
+   "ok": true
+  },
+  "bit order: known phase k/2^m measures y = int(bitstring, 2) = k": {
+   "ok": true
+  },
+  "N55-a12: a different seed changes the counts": {
+   "ok": true
+  },
+  "N55-a2: a different seed changes the counts": {
+   "ok": true
+  }
+ },
+ "artifacts": {
+  "N143-a10.json": {
+   "N": 143,
+   "a": 10,
+   "Q": 65536,
+   "shots": 8192,
+   "seed": 1789,
+   "sum_ok": true,
+   "generator_hash_ok": true,
+   "tvd": 0.02532,
+   "tolerance": 0.09077,
+   "agrees": true,
+   "distinct_outcomes": 146
+  },
+  "N143-a2.json": {
+   "N": 143,
+   "a": 2,
+   "Q": 65536,
+   "shots": 8192,
+   "seed": 1789,
+   "sum_ok": true,
+   "generator_hash_ok": true,
+   "tvd": 0.08208,
+   "tolerance": 0.24784,
+   "agrees": true,
+   "distinct_outcomes": 502
+  },
+  "N143-a21.json": {
+   "N": 143,
+   "a": 21,
+   "Q": 65536,
+   "shots": 8192,
+   "seed": 1789,
+   "sum_ok": true,
+   "generator_hash_ok": true,
+   "tvd": 0.01257,
+   "tolerance": 0.01435,
+   "agrees": true,
+   "distinct_outcomes": 4
+  },
+  "N35-a19.json": {
+   "N": 35,
+   "a": 19,
+   "Q": 4096,
+   "shots": 8192,
+   "seed": 1789,
+   "sum_ok": true,
+   "generator_hash_ok": true,
+   "tvd": 0.02545,
+   "tolerance": 0.07008,
+   "agrees": true,
+   "distinct_outcomes": 143
+  },
+  "N35-a2.json": {
+   "N": 35,
+   "a": 2,
+   "Q": 4096,
+   "shots": 8192,
+   "seed": 1789,
+   "sum_ok": true,
+   "generator_hash_ok": true,
+   "tvd": 0.03969,
+   "tolerance": 0.09277,
+   "agrees": true,
+   "distinct_outcomes": 212
+  },
+  "N35-a8.json": {
+   "N": 35,
+   "a": 8,
+   "Q": 4096,
+   "shots": 8192,
+   "seed": 1789,
+   "sum_ok": true,
+   "generator_hash_ok": true,
+   "tvd": 0.01257,
+   "tolerance": 0.01435,
+   "agrees": true,
+   "distinct_outcomes": 4
+  },
+  "N55-a12-seed2.json": {
+   "N": 55,
+   "a": 12,
+   "Q": 4096,
+   "shots": 8192,
+   "seed": 2024,
+   "sum_ok": true,
+   "generator_hash_ok": true,
+   "tvd": 0.00574,
+   "tolerance": 0.01435,
+   "agrees": true,
+   "distinct_outcomes": 4
+  },
+  "N55-a12.json": {
+   "N": 55,
+   "a": 12,
+   "Q": 4096,
+   "shots": 8192,
+   "seed": 1789,
+   "sum_ok": true,
+   "generator_hash_ok": true,
+   "tvd": 0.01257,
+   "tolerance": 0.01435,
+   "agrees": true,
+   "distinct_outcomes": 4
+  },
+  "N55-a16-odd.json": {
+   "N": 55,
+   "a": 16,
+   "Q": 4096,
+   "shots": 8192,
+   "seed": 1789,
+   "sum_ok": true,
+   "generator_hash_ok": true,
+   "tvd": 0.0266,
+   "tolerance": 0.06693,
+   "agrees": true,
+   "distinct_outcomes": 139
+  },
+  "N55-a19.json": {
+   "N": 55,
+   "a": 19,
+   "Q": 4096,
+   "shots": 8192,
+   "seed": 1789,
+   "sum_ok": true,
+   "generator_hash_ok": true,
+   "tvd": 0.03436,
+   "tolerance": 0.08903,
+   "agrees": true,
+   "distinct_outcomes": 202
+  },
+  "N55-a2-seed2.json": {
+   "N": 55,
+   "a": 2,
+   "Q": 4096,
+   "shots": 8192,
+   "seed": 2024,
+   "sum_ok": true,
+   "generator_hash_ok": true,
+   "tvd": 0.04895,
+   "tolerance": 0.11596,
+   "agrees": true,
+   "distinct_outcomes": 290
+  },
+  "N55-a2.json": {
+   "N": 55,
+   "a": 2,
+   "Q": 4096,
+   "shots": 8192,
+   "seed": 1789,
+   "sum_ok": true,
+   "generator_hash_ok": true,
+   "tvd": 0.04834,
+   "tolerance": 0.11596,
+   "agrees": true,
+   "distinct_outcomes": 283
+  },
+  "N65-a12.json": {
+   "N": 65,
+   "a": 12,
+   "Q": 16384,
+   "shots": 8192,
+   "seed": 1789,
+   "sum_ok": true,
+   "generator_hash_ok": true,
+   "tvd": 0.01257,
+   "tolerance": 0.01435,
+   "agrees": true,
+   "distinct_outcomes": 4
+  },
+  "N65-a2.json": {
+   "N": 65,
+   "a": 2,
+   "Q": 16384,
+   "shots": 8192,
+   "seed": 1789,
+   "sum_ok": true,
+   "generator_hash_ok": true,
+   "tvd": 0.03911,
+   "tolerance": 0.1074,
+   "agrees": true,
+   "distinct_outcomes": 200
+  },
+  "N65-a3.json": {
+   "N": 65,
+   "a": 3,
+   "Q": 16384,
+   "shots": 8192,
+   "seed": 1789,
+   "sum_ok": true,
+   "generator_hash_ok": true,
+   "tvd": 0.03872,
+   "tolerance": 0.1074,
+   "agrees": true,
+   "distinct_outcomes": 201
+  },
+  "N77-a12.json": {
+   "N": 77,
+   "a": 12,
+   "Q": 16384,
+   "shots": 8192,
+   "seed": 1789,
+   "sum_ok": true,
+   "generator_hash_ok": true,
+   "tvd": 0.02597,
+   "tolerance": 0.08043,
+   "agrees": true,
+   "distinct_outcomes": 150
+  },
+  "N77-a2.json": {
+   "N": 77,
+   "a": 2,
+   "Q": 16384,
+   "shots": 8192,
+   "seed": 1789,
+   "sum_ok": true,
+   "generator_hash_ok": true,
+   "tvd": 0.06224,
+   "tolerance": 0.16156,
+   "agrees": true,
+   "distinct_outcomes": 354
+  },
+  "N77-a6.json": {
+   "N": 77,
+   "a": 6,
+   "Q": 16384,
+   "shots": 8192,
+   "seed": 1789,
+   "sum_ok": true,
+   "generator_hash_ok": true,
+   "tvd": 0.0356,
+   "tolerance": 0.10327,
+   "agrees": true,
+   "distinct_outcomes": 212
+  },
+  "N91-a10.json": {
+   "N": 91,
+   "a": 10,
+   "Q": 16384,
+   "shots": 8192,
+   "seed": 1789,
+   "sum_ok": true,
+   "generator_hash_ok": true,
+   "tvd": 0.02539,
+   "tolerance": 0.08043,
+   "agrees": true,
+   "distinct_outcomes": 144
+  },
+  "N91-a2.json": {
+   "N": 91,
+   "a": 2,
+   "Q": 16384,
+   "shots": 8192,
+   "seed": 1789,
+   "sum_ok": true,
+   "generator_hash_ok": true,
+   "tvd": 0.03911,
+   "tolerance": 0.1074,
+   "agrees": true,
+   "distinct_outcomes": 200
+  },
+  "N91-a8.json": {
+   "N": 91,
+   "a": 8,
+   "Q": 16384,
+   "shots": 8192,
+   "seed": 1789,
+   "sum_ok": true,
+   "generator_hash_ok": true,
+   "tvd": 0.01257,
+   "tolerance": 0.01435,
+   "agrees": true,
+   "distinct_outcomes": 4
+  }
+ },
+ "generator_sha256": "e61b9a5a04f13a460d1fe4b962b2269b2cb25ccce97c34ec219040ee75f00c6f",
+ "ok": true,
+ "problems": []
+}

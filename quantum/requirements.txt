@@ -1,0 +1,5 @@
+# Pinned after a clean install on Windows 11, Python 3.12.10 (64-bit), 2026-12-13.
+# Only for the isolated build tool in this folder. The app never runs Python.
+qiskit==2.6.3
+qiskit-aer==0.18.4
+numpy==2.5.5
