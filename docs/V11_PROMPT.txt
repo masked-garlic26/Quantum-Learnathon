@@ -1,0 +1,339 @@
+RELOCK VISUAL: PROMPT V11 (fast build)
+
+Turn Relock into a 3D-first, low-text, AR-ready experience that a beginner understands by
+watching. Build it fast: parallel, scene by scene, demo-ready at every commit.
+
+This replaces RELOCK_VISUAL_PROMPT_V10.md .
+
+0. Goal and rules
+
+The evaluator is a 3D visualisation and AR/VR company. The visuals must do the explaining.
+Text becomes a short label, not a paragraph.
+
+What stays the same:
+
+      The maths, the Qiskit Aer artifacts, the crypto, the scanner, the bank, the wiretap, the tests
+      and the honesty rules (V5, V7, V9).
+      Every number on screen still comes from the real code. The 3D only shows what the code
+      computes.
+      The 8 scenes, the bridge, the end screen, Film and Drive, the keys, mute, reduced motion,
+      offline running.
+
+What changes:
+
+  1. Every scene becomes a full 3D stage.
+  2. Text is cut by about 70%.
+  3. A phone AR view puts the key 3D models on the judges' table.
+
+1. Speed plan
+
+1.1 Your starting point (5 minutes)
+The team has already unzipped a copy of the current project into a new folder for this version.
+Work only in the folder you were opened in.
+
+      If there's no .git folder, run git init , then commit everything as "Visual: starting point".
+       .gitignore must exclude bank/ , keys, captured traffic, node_modules/ , dist/ and
+       .venv* .
+      If .git exists, create a branch: git checkout -b visual .
+      Run npm install , npm test and npm run build , and record the results in
+       docs/VISUAL_PROGRESS.md .
+      Ports: app 4273, bank 8543, wiretap 8544, so this version and the original can run side by
+      side.
+      Never touch any folder outside this one.
+
+1.2 Build the shared stage yourself first (60 minutes max)
+src/stage3d/ is used by every scene.
+
+      Rendering: a Three.js renderer, UnrealBloomPass from three/examples/jsm , fog, and a key
+      light, a rim light and one shadow light.
+      Camera: shots driven by GSAP ( stage.shot(name) ), used by both Film and Drive.
+      Shared materials: matte grey, glow rust, glow sage, glow burgundy, quantum gold, paper.
+      Shared helpers: a crisp HTML label pinned to a 3D point (18px or more), a glowing beam, an
+      instanced particle stream, a pulse ring, a padlock model, a statement-sheet model, the bank
+      model, the Listener model and the Collector figure.
+      Quality: automatic quality (the steps down are bloom, then shadows, then particles), the Q
+      key to toggle, a pixel-ratio cap of 1.5 and bloom at half resolution.
+      Fallback: if WebGL fails, show the current 2D scene.
+       src/stage3d/flags.ts : one line per scene to switch between 3D and 2D.
+
+Commit this before any scene work.
+
+1.3 Then build the scenes in parallel
+
+Use Claude Code subagents, each in its own git worktree, one scene per subagent, up to 4 at a
+time:
+
+      Wave 1: Scenes 3, 2, 1, 4.
+      Wave 2: Scenes 7, 6, 5, 8 and the AR view.
+
+Rules for subagents:
+
+      Each works only inside src/stage3d/scenes/sceneN/ and that scene's own files.
+      Shared files ( src/stage3d/core/* , tokens, the player, DEMO.md ) are changed only by you,
+      the lead, after merging. A subagent that needs a shared change writes it in its report instead
+      of making it.
+      Each subagent must pass npm test and npm run build in its worktree, plus a headless Film
+      and Drive run of its scene at 1366×768, before reporting back.
+
+Merge each scene as soon as it passes. If a scene isn't ready when time runs out, its flag stays on
+2D.
+
+Time-box: 45 minutes per scene. Ship what works and move on.
+
+2. Less text, more picture
+
+These rules apply to every scene.
+Element                    Now               Limit
+Headline                   a long question   6 words or fewer (for example "Two primes, one
+                                             lock")
+Caption per step           1 to 3 sentences  1 line, 12 words or fewer
+Explanation panels on the  paragraphs        none: move them to Go deeper
+main screen
+Labels in 3D               --                1 to 3 words or a number
+Formula                    shown with text   shown last, built from the objects on screen, each
+                           around it         symbol pointing at its object
+
+How explanation happens instead:
+
+      Show, don't tell: each idea is an action the viewer sees happen (blocks drop into crates; a
+      copy splits off the cable; the padlock snaps). Words name it; the picture explains it.
+      Colour has meaning (shown once, as a small legend that appears in Scene 1 and in the
+      corner where needed):
+
+             Rust = old or exposed.
+             Sage = new or safe.
+             Burgundy = secret.
+             Gold = quantum computer.
+
+      Numbers live on the objects (a crate shows 55, a step shows 34) as crisp pinned labels, not
+      in side text.
+      Icons over words where possible: a padlock, a key, a stamp, a jar, an eye for "can read".
+      The spoken story moves to /notes . The presenter talks; the screen shows. Put everything
+      removed from the screen into /notes and into Go deeper, so nothing is lost.
+      Honesty labels stay, but short: "Simulated on Qiskit Aer, not quantum hardware",
+      "Teaching model", "Analogy". One small line each.
+       docs/DEMO.md : update it to the new short captions (the caption test must still pass).
+
+The beginner test: with the sound off and no presenter, can a beginner tell what's happening
+from the pictures alone? If not, fix the picture before adding words.
+
+3. The look
+
+      The stage: dark graphite ( #141413  #1d1c1a , vignette), soft fog, a warm key light, a
+      cool rim light. Calm and premium, never game-like.
+      Neutral models: warm greys ( #8a8782 to #d9d8d4 ), matte.
+      Glow means something. Only data, secrets, the quantum machine and the current answer
+      glow:
+Role                 Colour        Glow
+Rust (old, exposed)
+Sage (new, safe)          #863822       #c2573a
+Burgundy (secret)         #3f5239       #7fa070
+Gold (quantum)            #6b0f26       #b0223f
+                          #d8b46a
+                                   soft white
+
+      One focal point per step. The camera and the light lead to it.
+      Text over 3D sits on a soft dark panel with 4.5:1 contrast or more.
+      Models are built in code from simple shapes. No downloaded models, textures, fonts or
+      CDNs.
+      Performance: 60 fps at 1366×768, never below 40. Record each scene's frame rate.
+
+4. The scenes (visual-first)
+
+Every number comes from the real code. Captions here are examples, 12 words or fewer.
+
+Scene 1: Two primes, one lock.
+
+  1. Two burgundy crystals (the chosen primes) orbit and fuse into a dark monolith engraved
+      "55".
+
+  2. The statement sheet floats in; a padlock forms around it and snaps shut.
+  3. "Undo it": the viewer picks two crystals. Right picks crack the monolith; wrong ones bounce
+
+      off.
+
+Caption examples: "Multiply two secrets. Easy." / "Split them back. Very hard."
+
+Scene 2: Copy now, read later.
+
+  1. A night miniature: a phone, a glowing cable, the bank. Rust envelopes travel the cable.
+  2. The Collector's clamp splits off ghost copies into a glass jar, whose count rises.
+  3. Drag Time: the sky turns, the years pass, a fog "?" rolls in.
+  4. The gold Listener descends, the jar's copies burst open in rust, and the statement unfolds
+
+      readable.
+
+Captions: "A thief copies it today." / "A quantum computer opens it later."
+
+Scene 3: Find the beat (the most important scene). The teaching order from V9 stays; text is
+replaced by action:
+
+  1. N, a, x: three objects appear one at a time: a crate labelled 55, a block labelled 12, a step
+      counter.
+
+  2. Mod as crates: 144 blocks pour in; 2 full crates roll away; 34 glowing blocks stay. A pinned
+      label reads "144 = 2 × 55 + 34".
+
+  3. Each step builds a stair of light, its height equal to the leftover: 1, 12, 34, 23, 1.
+  4. The camera rises overhead; the stairs snap into 4 columns. Label: "Repeats every 4".
+  5. Halfway is 34  33 and 35: they break into bricks, and the shared bricks 11 and 5 glow
+      burgundy.
+
+  6. The ripple tank (labelled "Analogy"): wrong waves cancel and the beat's waves peak.
+  7. The Aer histogram bars rise from the peaks, their heights from the real counts. Label:
+
+      "Simulated on Qiskit Aer".
+  8. The primes fly to the bank; the padlock springs open in rust.
+  9. Last: the formula "12 mod 55" builds itself from the objects (block, counter, crate).
+
+Scene 4: Find the shortest hop.
+
+  1. An endless field of glowing points in space.
+  2. The long public arrows are grey beams; the secret short arrows are burgundy.
+  3. The viewer's hops draw a chain of light.
+  4. Hints are sage beams, and the camera glides to the best angle.
+  5. A win: a sage flash and a ring of light.
+  6. 3D mode is an orbitable crystal. The dimension slider explodes the points into a galaxy, with
+
+      a short label "Naive guessing count" (the honest V9 wording in Go deeper).
+
+Scene 5: Noise beats algebra.
+
+  1. A burgundy secret core, with thin clue beams.
+  2. The noise slider fogs and jitters the beams.
+  3. A laser ruler (the direct solver) hits at zero noise and misses as the fog grows.
+  4. The Keeper's magnet snaps the points back, until "too much", when it fails too.
+  5. The meters are small rings with "successes / trials" pinned to them.
+
+Scene 6: Same attack, two locks.
+
+  1. Two chambers, with the Listener between them.
+  2. RSA's chamber resonates into sharp light pillars; the lattice chamber stays an even glow.
+  3. Label: "Analogy".
+
+Scene 7: The bank (clear, not the main attraction).
+
+  1. A low-poly bank cutaway at night, with 11 small rooms, each with a padlock.
+  2. The cable from the customers carries packets, rust or sage only from the wiretap.
+  3. The scan: a beam sweeps the rooms; the padlocks light up from the real scan.
+  4. The relock: the key lifts, rewraps in sage, and drops back in. The room turns sage only after
+
+      the real re-check.
+  5. The 11-row list becomes a compact side strip: icon, name, status word.
+
+Scene 8: Lock your own.
+
+  1. The viewer's statement is a 3D sheet.
+  2. Two key beams meet (for the new lock, a second sage beam joins).
+  3. The sheet folds into a box and the text scrambles into glowing characters; a wax seal glows.
+  4. A stamp press slams down: rust for RSA, sage for ML-DSA.
+  5. A scan beam reads the box, and the algorithm names light up.
+  6. The form stays, but minimal: name, rows, amounts, and the button.
+
+Landing, end screen and the AR screen:
+
+      Landing: a slow drift over a field of padlocks, with one glowing.
+      End screen: every padlock turns sage. The existing closing line and buttons stay.
+      Then the last screen, "See it in AR", with the scannable QR code (Section 5).
+
+5. AR view on a phone (Wave 2)
+
+Let a judge see the key 3D models on the table through their phone.
+
+      What: a small, separate AR gallery of 4 models, exported from the same code that builds
+      them in the app:
+
+         1. Scene 1's monolith and padlock.
+         2. Scene 3's staircase with its 4 columns.
+         3. Scene 4's lattice crystal.
+         4. Scene 7's bank cutaway.
+
+      They are static, labelled models only: no crypto, no bank data, no keys.
+      How:
+
+             At build time, export each model with Three.js's own exporters ( GLTFExporter 
+              .glb , USDZExporter  .usdz , both in three/examples/jsm ). Commit the files under
+              public/ar/ .
+             iPhone: a link to the .usdz file opens Apple's AR Quick Look.
+             Android: a WebXR immersive-ar page (Three.js ARButton , hit-test to place the model
+             on a surface) for Chrome on ARCore phones.
+             A new last screen, after the end screen: "See it in AR". It's the final stop in both Film
+             and Drive, and the scene marks and number keys include it.
+
+                    Layout: on the dark stage, the fourAR models turn slowly in a row. Below them
+                    sits one large scannable QR code (at least 360 × 360 px on a 1920 × 1080 screen,
+                    dark modules on a cream square with a quiet border, readable from a few metres
+                    away). Beside it: "Scan to put Relock on your table", with small iPhone and
+                    Android notes ("iPhone: opens in AR Quick Look" / "Android: Chrome, tap View
+                    in AR").
+                    A live QR code: it encodes the AR gallery's real address on the laptop's hotspot
+                    (for example https://192.168.x.x:4443/ ), read from a local status endpoint that
+                     npm run ar reports to. Generate the QR in the browser with a local, pinned npm
+                    library (for example qrcode ). No online QR service.
+                    If npm run ar isn't running, the screen shows the models and a short line
+                    instead of the QR: "AR server off. Run npm run ar to show the code." Never show
+                    a QR that points nowhere.
+                    The address is printed under the QR in small mono text, for anyone who can't
+                    scan.
+                    In Film, the screen holds for 10 seconds and doesn't count towards the 4:00
+                    limit.
+
+              /notes also shows the same live QR code.
+      Networking (opt-in, separate from the demo):
+             The main demo stays on 127.0.0.1.
+             A separate command, npm run ar , serves only public/ar/ (the gallery page and the
+             model files) over HTTPS on the laptop's local network address, using a locally
+             generated certificate, with a clear console message.
+             Phones join the laptop's hotspot, scan the QR code, accept the certificate once, and
+             open the gallery.
+             Nothing else is exposed: no bank, no wiretap, no API.
+
+      IfAR isn't available on the phone, the gallery shows the model in an orbitable 3D viewer
+      instead.
+      Tests:
+
+             The export produces all 8 files (4 .glb and 4 .usdz ).
+             The AR server serves only public/ar/ (requests outside it get 404).
+             The main demo still binds to 127.0.0.1 only.
+             The last screen shows a QR code only when the AR server reports a reachable address,
+             and that QR decodes to exactly that address.
+
+      If time runs out: ship the 3D gallery with .glb and .usdz downloads and the QR code, and
+      skip WebXR placement.
+
+6. Rules that still hold
+
+      Every number is computed or read from a committed artifact. Bar heights come from the
+      Aer counts, padlocks from the scan, packets from the wiretap.
+      No claim that V9 forbids. Analogies are labelled "Analogy".
+      Film stays at 4:00 or less. Less text makes this easier. Camera moves fit the existing step
+      timings.
+      Keyboard, mute, reduced motion (moves become cuts, particles stop) and /notes keep
+      working.
+      Offline, no downloaded assets. The main demo is local only; npm run ar is the only
+      exception, and it is opt-in.
+      All tests pass. Add tests for:
+
+             The stage's create and dispose cycle (no leak across 20 scene changes).
+             The WebGL fallback.
+             Quality stepping down.
+             Caption length (12 words or fewer; headlines 6 words or fewer).
+             The AR export and the AR server scope.
+
+      Overlap check at the five sizes (1920×1080, 1366×768, 1536×730, 1536×690, 1280×650).
+
+7. Finish
+
+Report in docs/VISUAL_PROGRESS.md and your final message:
+
+      Which scenes are 3D and which are still 2D (by flag).
+      The frame rate per scene at 1366×768, on High and Low quality.
+      The Film length.
+      How many words of on-screen text were removed, before and after.
+      Whether the AR gallery works on iPhone and on Android (or "not tested").
+      The test count and the build result.
+      What the team must check on the presenting laptop and phones: the frame rate, the
+      projector, the sound, a run with Wi-Fi off, and that the npm run ar hotspot set-up works.
+
+Never write "perfect" or "guaranteed to win".
+
