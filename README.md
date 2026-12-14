@@ -6,9 +6,6 @@ Quantum Learn-a-thon 2026 · Track 04: Post-Quantum Cryptography · Team **DeMSN
 
 Relock is an interactive post-quantum cryptography lesson and migration demo. It is built as a short film in eight scenes. The first six scenes teach how RSA works, how Shor's algorithm finds the hidden period that breaks it, and why lattice-based locks do not show the same pattern. The last two scenes are hands-on: a made-up bank runs live on the laptop, Relock scans it for quantum-vulnerable cryptography and migrates what it safely can, and the viewer then locks and relocks a statement of their own with real cryptography in the browser.
 
-- **Demo video (3 to 5 min):** _add link_
-- **Live app:** _add link_
-
 ---
 
 ## Contents
