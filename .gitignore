@@ -1,0 +1,31 @@
+node_modules/
+dist/
+# Sample bank with (fake) private keys: made at first start, never committed.
+/bank/
+*.log
+.DS_Store
+*.tsbuildinfo
+
+# V9: never package keys, passphrases, captured traffic or local tooling
+**/keys/
+*.pem
+*passphrase*
+**/collected/
+*.bin
+.venv*/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+quantum/.tmp/
+release/
+*.zip
+.vscode/
+.idea/
+*.swp
+Thumbs.db
+desktop.ini
+
+# Claude Code worktrees and local settings
+.claude/
+# V11: the AR gallery's locally made certificate
+.ar-cert/
